@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enigma Roleplay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+<style>
+:root{--bg-void:#05040a;--bg-deep:#0a0915;--bg-surface:#110e20;--bg-card:#16132a;--gold:#c9a84c;--gold-light:#e8c97a;--gold-glow:rgba(201,168,76,0.35);--violet:#7c3aed;--violet-light:#c4a2ff;--neon:#00d4ff;--text-prime:#f0ecff;--text-muted:#8b84a8;--text-soft:#c0b8d8;--border:rgba(124,58,237,0.25);--border-gold:rgba(201,168,76,0.3);--font-d:'Cinzel Decorative',cursive;--font-s:'Cinzel',serif;--font-b:'Raleway',sans-serif;--r:12px;--tr:0.35s cubic-bezier(0.4,0,0.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-void);color:var(--text-prime);font-family:var(--font-b);line-height:1.75;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-void)}::-webkit-scrollbar-thumb{background:var(--violet);border-radius:3px}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+.section-tag{font-family:var(--font-s);font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:12px;justify-content:center}
+.section-tag::before,.section-tag::after{content:'';height:1px;width:40px;background:var(--gold);opacity:0.4}
+.section-title{font-family:var(--font-d);font-size:clamp(1.8rem,4vw,2.8rem);background:linear-gradient(135deg,var(--gold-light),var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:16px;text-align:center}
+.section-sub{color:var(--text-muted);font-size:1rem;max-width:600px;margin:0 auto;text-align:center}
+.divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto 40px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:6px;font-family:var(--font-s);font-size:0.9rem;letter-spacing:0.12em;font-weight:600;cursor:pointer;transition:var(--tr);border:none;position:relative}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#a07832);color:#1a1205;box-shadow:0 0 30px var(--gold-glow)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 0 50px var(--gold-glow)}
+.btn-outline{background:transparent;color:var(--violet-light);border:1px solid var(--violet)}
+.btn-outline:hover{background:rgba(124,58,237,0.12);transform:translateY(-2px)}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;width:100%;z-index:1000;padding:16px 0;transition:all 0.4s ease}
+#navbar.scrolled{background:rgba(5,4,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 0;box-shadow:0 4px 40px rgba(0,0,0,0.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-svg{width:44px;height:44px;flex-shrink:0}
+.nav-logo-text{font-family:var(--font-d);font-size:1.2rem;background:linear-gradient(135deg,var(--gold-light),var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.nav-logo-sub{font-family:var(--font-b);font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);-webkit-text-fill-color:var(--gold);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+.nav-links a{font-family:var(--font-s);font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);padding:8px 13px;border-radius:4px;transition:var(--tr);cursor:pointer;display:block}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta-btn{padding:9px 20px !important;background:linear-gradient(135deg,var(--violet),#5b21b6) !important;color:white !important;border-radius:5px;box-shadow:0 0 20px rgba(124,58,237,0.4)}
+.nav-cta-btn:hover{box-shadow:0 0 40px rgba(124,58,237,0.7) !important;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold);border-radius:2px;transition:var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;width:100%;background:rgba(5,4,10,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px;flex-direction:column;gap:4px;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-s);font-size:0.88rem;letter-spacing:0.1em;color:var(--text-soft);padding:12px 16px;border-radius:6px;transition:var(--tr);cursor:pointer}
+.mobile-menu a:hover{background:var(--bg-card);color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(124,58,237,0.15) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(0,212,255,0.08) 0%,transparent 50%),var(--bg-void)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%)}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orb-float 8s ease-in-out infinite;pointer-events:none}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,0.18),transparent 70%);top:-100px;left:-100px}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,0.1),transparent 70%);bottom:-80px;right:-80px;animation-delay:3s}
+@keyframes orb-float{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-30px)}66%{transform:translate(-15px,20px)}}
+.hero-runes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rune{position:absolute;color:rgba(201,168,76,0.15);animation:rune-drift linear infinite;user-select:none}
+@keyframes rune-drift{from{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}to{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero-content{position:relative;z-index:2;max-width:860px}
+.hero-logo-wrap{display:flex;justify-content:center;margin-bottom:20px;animation:fade-up 0.8s 0.3s both}
+.hero-logo-svg{width:120px;height:120px;filter:drop-shadow(0 0 40px rgba(124,58,237,0.5))}
+.hero-eyebrow{font-family:var(--font-s);font-size:0.78rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--neon);margin-bottom:14px;animation:fade-up 0.8s 0.2s both}
+.hero-title{font-family:var(--font-d);font-size:clamp(3rem,9vw,6.5rem);font-weight:900;line-height:1;background:linear-gradient(160deg,#fff 0%,var(--gold-light) 30%,var(--violet-light) 70%,var(--neon) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(124,58,237,0.4));animation:fade-up 0.8s 0.5s both;letter-spacing:-0.02em}
+.hero-subtitle{font-family:var(--font-s);font-size:clamp(0.9rem,2vw,1.2rem);letter-spacing:0.25em;color:var(--gold);margin-top:8px;margin-bottom:22px;animation:fade-up 0.8s 0.65s both}
+.hero-desc{color:var(--text-soft);font-size:1rem;max-width:560px;margin:0 auto 32px;line-height:1.85;animation:fade-up 0.8s 0.8s both}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fade-up 0.8s 1s both}
+.online-dot{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;margin-right:6px;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.6)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-muted);font-size:0.7rem;letter-spacing:0.2em;font-family:var(--font-s);animation:fade-up 1s 1.4s both}
+.scroll-hint i{animation:bounce-arr 1.5s ease-in-out infinite}
+@keyframes bounce-arr{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-frame{aspect-ratio:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-frame::before{content:'';position:absolute;inset:-40px;background:conic-gradient(from 0deg,transparent,rgba(124,58,237,0.3),transparent,rgba(201,168,76,0.2),transparent);animation:frame-spin 8s linear infinite}
+.about-frame-inner{position:relative;z-index:1;width:calc(100% - 4px);height:calc(100% - 4px);background:var(--bg-card);border-radius:calc(var(--r) - 1px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+@keyframes frame-spin{to{transform:rotate(360deg)}}
+.about-symbol{font-family:var(--font-d);font-size:5rem;background:linear-gradient(135deg,var(--gold),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.about-tagline{font-family:var(--font-s);font-size:0.7rem;letter-spacing:0.3em;color:var(--text-muted);text-transform:uppercase}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.feat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:var(--tr)}
+.feat-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.feat-icon{width:40px;height:40px;background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(201,168,76,0.1));border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.1rem;color:var(--gold)}
+.feat-title{font-family:var(--font-s);font-size:0.83rem;font-weight:600;color:var(--text-prime);margin-bottom:5px}
+.feat-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.6}
+
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}
+.rules-nav{position:sticky;top:100px}
+.rules-nav-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:8px;border-left:3px solid transparent;cursor:pointer;transition:var(--tr);font-family:var(--font-s);font-size:0.83rem;color:var(--text-muted);margin-bottom:5px}
+.rules-nav-item.active,.rules-nav-item:hover{background:var(--bg-card);border-left-color:var(--gold);color:var(--gold)}
+.rules-nav-item i{width:18px;text-align:center}
+.accordion-group{display:none}.accordion-group.active{display:block}
+.accordion{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:var(--tr)}
+.accordion:hover{border-color:rgba(124,58,237,0.4)}.accordion.open{border-color:var(--violet)}
+.accordion-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;user-select:none}
+.accordion-title-wrap{display:flex;align-items:center;gap:12px}
+.rule-num{width:26px;height:26px;background:linear-gradient(135deg,var(--violet),#4c1d95);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--font-s);font-size:0.72rem;font-weight:700;color:white;flex-shrink:0}
+.accordion-title{font-family:var(--font-s);font-size:0.92rem;font-weight:600;color:var(--text-prime)}
+.accordion-icon{width:26px;height:26px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:var(--tr);flex-shrink:0;font-size:0.75rem}
+.accordion.open .accordion-icon{background:var(--violet);border-color:var(--violet);color:white;transform:rotate(45deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1)}.accordion.open .accordion-body{max-height:600px}
+.accordion-content{padding:0 20px 18px;color:var(--text-soft);font-size:0.87rem;line-height:1.8;border-top:1px solid var(--border);padding-top:14px}
+.rule-list{list-style:none;padding:0}
+.rule-list li{padding:5px 0 5px 18px;position:relative;color:var(--text-soft);font-size:0.86rem}
+.rule-list li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:0.5rem;top:50%;transform:translateY(-50%)}
+
+/* TABS */
+.tabs-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px;background:var(--bg-card);padding:5px;border-radius:10px;border:1px solid var(--border)}
+.tab-btn{flex:1;min-width:130px;padding:11px 16px;background:transparent;border:none;border-radius:7px;font-family:var(--font-s);font-size:0.78rem;letter-spacing:0.07em;color:var(--text-muted);cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:7px}
+.tab-btn.active{background:linear-gradient(135deg,var(--violet),#5b21b6);color:white;box-shadow:0 4px 20px rgba(124,58,237,0.4)}
+.tab-btn:not(.active):hover{background:rgba(124,58,237,0.1);color:var(--violet-light)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.apply-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:start}
+.apply-info{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:28px}
+.apply-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;background:rgba(201,168,76,0.1);border:1px solid var(--border-gold);border-radius:100px;font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.apply-title{font-family:var(--font-d);font-size:1.3rem;color:var(--text-prime);margin-bottom:10px}
+.apply-desc{color:var(--text-muted);font-size:0.86rem;line-height:1.8;margin-bottom:20px}
+.apply-req{font-family:var(--font-s);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.req-list{list-style:none}
+.req-list li{display:flex;align-items:flex-start;gap:9px;padding:6px 0;font-size:0.83rem;color:var(--text-soft);border-bottom:1px solid rgba(255,255,255,0.04)}
+.req-list li i{color:var(--violet-light);font-size:0.7rem;margin-top:4px;flex-shrink:0}
+.apply-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:32px}
+.form-title{font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.form-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:var(--font-s);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;padding:11px 14px;color:var(--text-prime);font-family:var(--font-b);font-size:0.86rem;transition:var(--tr);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,0.15)}
+.form-group select option{background:var(--bg-deep)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-muted)}
+.btn-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),#a07832);border:none;border-radius:6px;font-family:var(--font-s);font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:#1a1205;font-weight:700;cursor:pointer;transition:var(--tr);margin-top:6px;box-shadow:0 0 28px var(--gold-glow)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 0 45px var(--gold-glow)}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.team-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--tr);text-align:center}
+.team-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 60px rgba(201,168,76,0.1)}
+.team-avatar-wrap{position:relative;padding:26px 26px 0}
+.team-avatar{width:86px;height:86px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,var(--violet),var(--bg-deep));border:2px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-size:2.1rem;position:relative}
+.team-badge{position:absolute;bottom:0;right:calc(50% - 55px);width:20px;height:20px;border-radius:50%;border:2px solid var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:0.6rem}
+.badge-owner{background:var(--gold);color:#1a1205}.badge-admin{background:var(--violet);color:white}.badge-mod{background:var(--neon);color:#001a22}.badge-helper{background:#22c55e;color:#001a0a}
+.team-body{padding:18px 22px 24px}
+.team-name{font-family:var(--font-s);font-size:0.95rem;font-weight:700;color:var(--text-prime);margin-bottom:3px}
+.team-role{font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px}
+.role-owner{color:var(--gold)}.role-admin{color:var(--violet-light)}.role-mod{color:var(--neon)}.role-helper{color:#86efac}
+.team-bio{font-size:0.78rem;color:var(--text-muted);line-height:1.6;margin-bottom:14px}
+.team-socials{display:flex;gap:7px;justify-content:center}
+.team-social{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:var(--text-muted);transition:var(--tr);cursor:pointer}
+.team-social:hover{border-color:var(--violet);color:var(--violet-light);background:rgba(124,58,237,0.1)}
+
+/* SHOP */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.vip-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;text-align:center;position:relative;overflow:hidden;transition:var(--tr)}
+.vip-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.vip-silver::before{background:linear-gradient(90deg,#9ca3af,#e5e7eb,#9ca3af)}
+.vip-gold::before{background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold))}
+.vip-diamond::before{background:linear-gradient(90deg,var(--neon),var(--violet),var(--neon))}
+.vip-legend::before{background:linear-gradient(90deg,#f97316,var(--gold-light),#f97316)}
+.vip-card.popular{border-color:var(--gold)}.vip-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.popular-badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#1a1205;font-family:var(--font-s);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;padding:3px 9px;border-radius:100px;font-weight:700}
+.vip-icon{font-size:2.3rem;margin-bottom:14px}
+.vip-name{font-family:var(--font-d);font-size:1.2rem;margin-bottom:7px}
+.vip-silver .vip-name{color:#d1d5db}.vip-gold .vip-name{color:var(--gold-light)}.vip-diamond .vip-name{color:var(--neon)}.vip-legend .vip-name{color:#fb923c}
+.vip-price{font-family:var(--font-d);font-size:1.9rem;color:var(--text-prime);margin-bottom:3px}
+.vip-price-sub{font-size:0.72rem;color:var(--text-muted);margin-bottom:20px}
+.vip-features{list-style:none;text-align:left;margin-bottom:24px}
+.vip-features li{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:0.8rem;color:var(--text-soft);border-bottom:1px solid rgba(255,255,255,0.04)}
+.vip-features li i{font-size:0.68rem;margin-top:4px;flex-shrink:0}
+.vip-silver .vip-features li i{color:#9ca3af}.vip-gold .vip-features li i{color:var(--gold)}.vip-diamond .vip-features li i{color:var(--neon)}.vip-legend .vip-features li i{color:#fb923c}
+.vip-btn{width:100%;padding:12px;border-radius:6px;font-family:var(--font-s);font-size:0.77rem;letter-spacing:0.11em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--tr);border:none}
+.vip-silver .vip-btn{background:linear-gradient(135deg,#6b7280,#374151);color:white}.vip-gold .vip-btn{background:linear-gradient(135deg,var(--gold),#a07832);color:#1a1205}.vip-diamond .vip-btn{background:linear-gradient(135deg,var(--neon),#0891b2);color:#001a22}.vip-legend .vip-btn{background:linear-gradient(135deg,#f97316,#b45309);color:white}
+.vip-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* MAP */
+.map-container{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.map-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--border)}
+.map-toolbar-title{font-family:var(--font-s);font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px}
+.map-status{display:flex;align-items:center;gap:7px;font-size:0.76rem;color:var(--text-muted)}
+.map-placeholder{aspect-ratio:16/7;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,rgba(124,58,237,0.03) 0px,rgba(124,58,237,0.03) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,rgba(124,58,237,0.03) 0px,rgba(124,58,237,0.03) 1px,transparent 1px,transparent 40px),var(--bg-deep)}
+.map-overlay-content{text-align:center;z-index:2}
+.map-overlay-content i{font-size:2.8rem;color:var(--violet);opacity:0.5;margin-bottom:14px}
+.map-overlay-content h3{font-family:var(--font-d);font-size:1.1rem;color:var(--text-prime);margin-bottom:6px}
+.map-overlay-content p{color:var(--text-muted);font-size:0.83rem;max-width:340px}
+.map-embed-note{padding:10px 22px;font-size:0.75rem;color:var(--text-muted);font-family:var(--font-s);border-top:1px solid var(--border);display:flex;align-items:center;gap:7px}
+.map-embed-note code{background:var(--bg-surface);padding:2px 7px;border-radius:4px;font-size:0.7rem;color:var(--neon)}
+.radar-dot{position:absolute;width:11px;height:11px;border-radius:50%;animation:radar-pulse 3s ease-out infinite}
+.radar-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:0;animation:radar-ring 3s ease-out infinite}
+@keyframes radar-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes radar-ring{0%{inset:-4px;opacity:0.8}100%{inset:-20px;opacity:0}}
+
+/* FOOTER */
+footer{background:var(--bg-void);border-top:1px solid var(--border);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-brand-logo{font-family:var(--font-d);font-size:1.5rem;background:linear-gradient(135deg,var(--gold-light),var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:11px}
+.footer-brand-tagline{font-size:0.81rem;color:var(--text-muted);line-height:1.7;margin-bottom:18px;max-width:270px}
+.footer-social-row{display:flex;gap:9px}
+.footer-social{width:36px;height:36px;border-radius:7px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.87rem;color:var(--text-muted);transition:var(--tr);cursor:pointer}
+.footer-social:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.05);transform:translateY(-2px)}
+.footer-col-title{font-family:var(--font-s);font-size:0.73rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:9px}
+.footer-links a{font-size:0.83rem;color:var(--text-muted);transition:var(--tr);cursor:pointer}
+.footer-links a:hover{color:var(--text-prime);padding-left:5px}
+.footer-divider{height:1px;background:var(--border);margin-bottom:24px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:0.76rem;color:var(--text-muted)}
+.footer-bottom-links{display:flex;gap:18px}
+.footer-bottom-links a{font-size:0.76rem;color:var(--text-muted);transition:var(--tr);cursor:pointer}
+.footer-bottom-links a:hover{color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:26px;right:26px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);z-index:9000;transform:translateX(120%);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);max-width:320px}
+.toast.show{transform:translateX(0)}
+.toast-icon{font-size:1.3rem}
+.toast-text{font-size:0.83rem;color:var(--text-soft)}
+.toast-text strong{color:var(--text-prime);display:block;font-family:var(--font-s);font-size:0.85rem;margin-bottom:2px}
+
+/* SPA OVERLAY */
+.page-overlay{position:fixed;inset:0;z-index:2000;background:var(--bg-void);display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.4,0,0.2,1);pointer-events:none}
+.page-overlay.open{transform:translateX(0);pointer-events:all}
+.page-topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:13px 28px;background:rgba(5,4,10,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0}
+.back-btn{display:flex;align-items:center;gap:9px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;padding:9px 18px;color:var(--gold);font-family:var(--font-s);font-size:0.76rem;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;transition:var(--tr);white-space:nowrap}
+.back-btn:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);transform:translateX(-4px)}
+.page-topbar-title{font-family:var(--font-d);font-size:0.95rem;background:linear-gradient(135deg,var(--gold-light),var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-topbar-crumb{margin-left:auto;font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.18em;color:var(--text-muted);display:flex;align-items:center;gap:7px}
+.page-topbar-crumb span{color:var(--gold)}
+.page-topbar-crumb i{font-size:0.55rem}
+.page-content{flex:1}
+.page-content section{padding:60px 0}
+
+/* REVIEW PANEL */
+.review-overlay{position:fixed;inset:0;z-index:3000;background:var(--bg-void);display:flex;flex-direction:column;overflow-y:auto;transform:translateY(100%);transition:transform 0.45s cubic-bezier(0.4,0,0.2,1);pointer-events:none}
+.review-overlay.open{transform:translateY(0);pointer-events:all}
+.review-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:14px 28px;background:rgba(5,4,10,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0}
+.review-title{font-family:var(--font-d);font-size:1.1rem;background:linear-gradient(135deg,var(--gold-light),var(--violet-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.review-count{background:var(--violet);color:white;font-family:var(--font-s);font-size:0.7rem;padding:3px 10px;border-radius:100px}
+.review-close{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:7px;padding:9px 18px;color:#ef4444;font-family:var(--font-s);font-size:0.74rem;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;transition:var(--tr)}
+.review-close:hover{background:rgba(239,68,68,0.2)}
+.review-body{flex:1;padding:32px 28px}
+.review-empty{text-align:center;padding:80px 24px;color:var(--text-muted)}
+.review-empty i{font-size:3rem;color:var(--violet);opacity:0.3;margin-bottom:16px;display:block}
+.review-empty h3{font-family:var(--font-d);font-size:1.2rem;color:var(--text-soft);margin-bottom:8px}
+.app-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:14px;transition:var(--tr)}
+.app-card:hover{border-color:rgba(124,58,237,0.4)}
+.app-card-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.app-type-badge{padding:5px 14px;border-radius:100px;font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;flex-shrink:0}
+.badge-lspd{background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.3)}
+.badge-ems{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25)}
+.badge-gang{background:rgba(124,58,237,0.15);color:var(--violet-light);border:1px solid rgba(124,58,237,0.3)}
+.badge-staff{background:rgba(0,212,255,0.1);color:var(--neon);border:1px solid rgba(0,212,255,0.2)}
+.app-name{font-family:var(--font-s);font-size:1rem;font-weight:700;color:var(--text-prime)}
+.app-discord{font-size:0.8rem;color:var(--text-muted);margin-top:2px}
+.app-time{margin-left:auto;font-size:0.73rem;color:var(--text-muted);font-family:var(--font-s);white-space:nowrap}
+.app-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.app-field{background:var(--bg-surface);border-radius:7px;padding:10px 13px}
+.app-field-label{font-family:var(--font-s);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.app-field-value{font-size:0.84rem;color:var(--text-soft)}
+.app-text-area{background:var(--bg-surface);border-radius:7px;padding:12px 14px;margin-bottom:12px}
+.app-text-label{font-family:var(--font-s);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.app-text-value{font-size:0.84rem;color:var(--text-soft);line-height:1.7}
+.app-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.app-btn{padding:8px 20px;border-radius:6px;font-family:var(--font-s);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--tr);border:none}
+.app-btn-approve{background:linear-gradient(135deg,#22c55e,#15803d);color:white}
+.app-btn-approve:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(34,197,94,0.3)}
+.app-btn-deny{background:linear-gradient(135deg,#ef4444,#b91c1c);color:white}
+.app-btn-deny:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(239,68,68,0.3)}
+.app-btn-delete{background:var(--bg-surface);color:var(--text-muted);border:1px solid var(--border)}
+.app-btn-delete:hover{border-color:#ef4444;color:#ef4444}
+.app-status{padding:5px 14px;border-radius:100px;font-family:var(--font-s);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;margin-right:auto}
+.status-approved{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25)}
+.status-denied{background:rgba(239,68,68,0.12);color:#f87171;border:1px solid rgba(239,68,68,0.25)}
+.status-pending{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.25)}
+.review-fab{position:fixed;bottom:26px;left:26px;z-index:1500;display:none;align-items:center;gap:10px;background:linear-gradient(135deg,var(--violet),#5b21b6);border:none;border-radius:50px;padding:13px 22px;color:white;font-family:var(--font-s);font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:var(--tr);box-shadow:0 0 30px rgba(124,58,237,0.4)}
+.review-fab:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(124,58,237,0.6)}
+.fab-count{background:var(--gold);color:#1a1205;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:900}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:36px}.rules-grid{grid-template-columns:1fr}.rules-nav{position:static;display:flex;gap:7px;flex-wrap:wrap}.rules-nav-item{flex:1;min-width:150px;justify-content:center}}
+@media(max-width:768px){section{padding:70px 0}.nav-links{display:none}.hamburger{display:flex}.apply-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;text-align:center}.about-features{grid-template-columns:1fr}.page-topbar{padding:11px 16px}.review-body{padding:20px 16px}}
+@media(max-width:480px){.tab-btn{font-size:0.7rem;padding:9px 10px}.hero-btns .btn{padding:11px 20px;font-size:0.82rem}.review-fab{padding:11px 16px;font-size:0.7rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nlg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8c97a"/><stop offset="100%" style="stop-color:#c4a2ff"/></linearGradient>
+            <linearGradient id="nlg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#7c3aed"/><stop offset="100%" style="stop-color:#c9a84c"/></linearGradient>
+          </defs>
+          <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" fill="none" stroke="url(#nlg1)" stroke-width="2" opacity="0.7"/>
+          <polygon points="50,16 82,33 82,67 50,84 18,67 18,33" fill="none" stroke="url(#nlg2)" stroke-width="1.5" opacity="0.5"/>
+          <text x="50" y="65" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="36" font-weight="900" fill="url(#nlg1)">Ψ</text>
+          <circle cx="50" cy="4" r="2.5" fill="#c9a84c" opacity="0.8"/><circle cx="93" cy="27" r="2.5" fill="#c9a84c" opacity="0.8"/><circle cx="93" cy="73" r="2.5" fill="#c9a84c" opacity="0.8"/>
+          <circle cx="50" cy="96" r="2.5" fill="#c9a84c" opacity="0.8"/><circle cx="7" cy="73" r="2.5" fill="#c9a84c" opacity="0.8"/><circle cx="7" cy="27" r="2.5" fill="#c9a84c" opacity="0.8"/>
+        </svg>
+        <div><div class="nav-logo-text">Enigma</div><div class="nav-logo-sub">Roleplay Server</div></div>
+      </div>
+      <ul class="nav-links">
+        <li><a onclick="openPage('page-about')">За Нас</a></li>
+        <li><a onclick="openPage('page-rules')">Правила</a></li>
+        <li><a onclick="openPage('page-apply')">Кандидатури</a></li>
+        <li><a onclick="openPage('page-team')">Екип</a></li>
+        <li><a onclick="openPage('page-shop')">Магазин</a></li>
+        <li><a onclick="openPage('page-map')">Карта</a></li>
+        <li><a class="nav-cta-btn"><i class="fab fa-discord"></i> Discord</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="openPage('page-about');closeMobile()">За Нас</a>
+  <a onclick="openPage('page-rules');closeMobile()">Правила</a>
+  <a onclick="openPage('page-apply');closeMobile()">Кандидатури</a>
+  <a onclick="openPage('page-team');closeMobile()">Екип</a>
+  <a onclick="openPage('page-shop');closeMobile()">Магазин</a>
+  <a onclick="openPage('page-map');closeMobile()">Карта</a>
+  <a style="color:var(--violet-light)"><i class="fab fa-discord"></i> Discord</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div>
+  <div class="hero-runes" id="heroRunes"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span class="online-dot"></span>Сървърът е ОНЛАЙН</p>
+    <div class="hero-logo-wrap">
+      <svg class="hero-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hlg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffffff"/><stop offset="35%" style="stop-color:#e8c97a"/><stop offset="70%" style="stop-color:#c4a2ff"/><stop offset="100%" style="stop-color:#00d4ff"/></linearGradient>
+          <linearGradient id="hlg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#7c3aed"/><stop offset="100%" style="stop-color:#c9a84c"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="100" cy="100" r="94" fill="none" stroke="url(#hlg2)" stroke-width="1.5" opacity="0.6" stroke-dasharray="8 4"/>
+        <polygon points="100,10 183,55 183,145 100,190 17,145 17,55" fill="rgba(22,19,42,0.8)" stroke="url(#hlg1)" stroke-width="2"/>
+        <polygon points="100,30 165,67.5 165,132.5 100,170 35,132.5 35,67.5" fill="none" stroke="url(#hlg2)" stroke-width="1" opacity="0.4"/>
+        <text x="100" y="130" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="80" font-weight="900" fill="url(#hlg1)" filter="url(#glow)">Ψ</text>
+        <circle cx="100" cy="10" r="4" fill="#c9a84c"/><circle cx="183" cy="55" r="4" fill="#c9a84c"/><circle cx="183" cy="145" r="4" fill="#c9a84c"/>
+        <circle cx="100" cy="190" r="4" fill="#c9a84c"/><circle cx="17" cy="145" r="4" fill="#c9a84c"/><circle cx="17" cy="55" r="4" fill="#c9a84c"/>
+      </svg>
+    </div>
+    <!-- === Смени заглавието тук === -->
+    <h1 class="hero-title">ENIGMA</h1>
+    <p class="hero-subtitle">Roleplay Server</p>
+    <!-- === Смени описанието тук === -->
+    <p class="hero-desc">Влез в свят, където всяко решение има тежест, всяка история е уникална и всеки играч пише своя собствена легенда. Добре дошъл в Enigma.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold"><i class="fab fa-discord"></i> Влез в Discord</button>
+      <button class="btn btn-outline" onclick="openPage('page-apply')"><i class="fas fa-gamepad"></i> Започни да Играеш</button>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- PAGE: ЗА НАС -->
+<div class="page-overlay" id="page-about">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-about')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>За Нас</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:linear-gradient(180deg,var(--bg-void) 0%,var(--bg-deep) 100%)">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="about-frame"><div class="about-frame-inner"><div class="about-symbol">Ψ</div><div class="about-tagline">Est. 2024 · Sofia, BG</div></div></div>
+          </div>
+          <div>
+            <p class="section-tag" style="justify-content:flex-start"><span style="display:none"></span>За Нас</p>
+            <!-- === Смени заглавието тук === -->
+            <h2 class="section-title" style="text-align:left">Светът зад Мистерията</h2>
+            <div class="divider" style="margin-left:0"></div>
+            <!-- === Смени описанието тук === -->
+            <p style="color:var(--text-soft);margin-bottom:18px;font-size:0.95rem;line-height:1.85">Enigma Roleplay е повече от просто сървър – това е общност, изградена върху страст към автентичното ролево изживяване. Ние предлагаме дълбоко потапяне в света на Grand Theft Auto, с внимателно изградени фракции, икономика и правна система.</p>
+            <p style="color:var(--text-muted);margin-bottom:28px;font-size:0.9rem;line-height:1.85">От улиците на Лос Сантос до върховете на корпоративните небостъргачи – всяка роля тук е ценена, всеки играч допринася за живия, дишащ свят на Enigma.</p>
+            <div class="about-features">
+              <div class="feat-card"><div class="feat-icon"><i class="fas fa-shield-halved"></i></div><div class="feat-title">Правна Система</div><div class="feat-desc">Реалистична полиция, съдилища и затвори</div></div>
+              <div class="feat-card"><div class="feat-icon"><i class="fas fa-coins"></i></div><div class="feat-title">Икономика</div><div class="feat-desc">Работни места, бизнеси и черен пазар</div></div>
+              <div class="feat-card"><div class="feat-icon"><i class="fas fa-users"></i></div><div class="feat-title">Фракции</div><div class="feat-desc">LSPD, EMS, мафия, банди и корпорации</div></div>
+              <div class="feat-card"><div class="feat-icon"><i class="fas fa-house-medical"></i></div><div class="feat-title">Медицина</div><div class="feat-desc">Пълноценна болнична система и EMS отряд</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE: ПРАВИЛА -->
+<div class="page-overlay" id="page-rules">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-rules')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>Правила</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:var(--bg-deep)">
+      <div class="container">
+        <p class="section-tag">Кодекс</p>
+        <h2 class="section-title">Правила на Сървъра</h2>
+        <div class="divider"></div>
+        <div class="rules-grid">
+          <div class="rules-nav">
+            <div class="rules-nav-item active" onclick="switchRG(0,this,'r')"><i class="fas fa-scroll"></i> Общи Правила</div>
+            <div class="rules-nav-item" onclick="switchRG(1,this,'r')"><i class="fas fa-flag"></i> Фракционни Правила</div>
+            <div class="rules-nav-item" onclick="switchRG(2,this,'r')"><i class="fas fa-shield-heart"></i> Safe Zone Правила</div>
+          </div>
+          <div>
+            <div class="accordion-group active" id="r-0">
+              <div class="accordion open" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">01</div><div class="accordion-title">Уважение към всички играчи</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Забранено е обиждането, тормозът и дискриминацията.</li><li>OOC конфликтите се разрешават чрез тикет системата.</li><li>Агресивното OOC поведение води до временен бан.</li><li>Всеки играч заслужава справедливо отношение.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">02</div><div class="accordion-title">Metagaming & Powergaming забрана</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Metagaming: Информацията от Discord/Twitch не може да се ползва IC.</li><li>Powergaming: Принуждаването на играчи без /do или /me е забранено.</li><li>Stream sniping → permanent бан.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">03</div><div class="accordion-title">Value of Life (VoL)</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Героят ти трябва да цени живота си.</li><li>При пистолет насочен към теб – изпълни исканията.</li><li>Самоубийство за избягване на RP е тежко нарушение.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">04</div><div class="accordion-title">RDM / VDM забрана</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>RDM: Убиване без валидна RP причина е забранено.</li><li>VDM: Превозните средства не са оръжие.</li><li>Първо нарушение → 3-дневен бан.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">05</div><div class="accordion-title">Cheat / Exploit забрана</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Cheat software → permanent бан без предупреждение.</li><li>Exploit-и се докладват в тикет системата.</li><li>Дублиране на пари/предмети → permanent бан.</li></ul></div></div></div>
+            </div>
+            <div class="accordion-group" id="r-1">
+              <div class="accordion open" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">01</div><div class="accordion-title">Правила за LSPD</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Задължително носене на форма и бодикам при служба.</li><li>Забранено е произволното арестуване без доказателства.</li><li>Corruption RP само с одобрение от ранк 5+.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">02</div><div class="accordion-title">Правила за EMS</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>EMS е неутрална страна – никакви незаконни дейности.</li><li>Задължителна помощ на всеки ранен без разлика.</li><li>Линейката не може да бъде спирана с оръжие.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">03</div><div class="accordion-title">Правила за Престъпни Групировки</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Минимум 8 активни члена за официална фракция.</li><li>Territory wars само в определени зони и часове.</li><li>Wiping без RP причина → строго наказание.</li></ul></div></div></div>
+            </div>
+            <div class="accordion-group" id="r-2">
+              <div class="accordion open" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">01</div><div class="accordion-title">Определени Safe Zones</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Болница – пълна safe zone, нулево насилие.</li><li>Spawn точка – safe zone за нови играчи до 5ч геймтайм.</li><li>Всички правителствени сгради са safe zones.</li></ul></div></div></div>
+              <div class="accordion" onclick="toggleAcc(this)"><div class="accordion-header"><div class="accordion-title-wrap"><div class="rule-num">02</div><div class="accordion-title">Поведение в Safe Zones</div></div><div class="accordion-icon"><i class="fas fa-plus"></i></div></div><div class="accordion-body"><div class="accordion-content"><ul class="rule-list"><li>Влизане в safe zone за бягство от преследване е забранено.</li><li>Стрелба от safe zone и влизане обратно е забранено.</li><li>Нарушение → 24-часов бан.</li></ul></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE: КАНДИДАТУРИ -->
+<div class="page-overlay" id="page-apply">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-apply')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>Кандидатури</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:linear-gradient(180deg,var(--bg-deep) 0%,var(--bg-surface) 100%)">
+      <div class="container">
+        <p class="section-tag">Присъедини се</p>
+        <h2 class="section-title">Кандидатствай</h2>
+        <div class="divider"></div>
+        <div class="tabs-nav" id="applyTabsNav">
+          <button class="tab-btn active" onclick="switchTab('at',0,this)"><i class="fas fa-shield-halved"></i> Полиция (LSPD)</button>
+          <button class="tab-btn" onclick="switchTab('at',1,this)"><i class="fas fa-briefcase-medical"></i> Медици (EMS)</button>
+          <button class="tab-btn" onclick="switchTab('at',2,this)"><i class="fas fa-skull-crossbones"></i> Гангстер / Мафия</button>
+          <button class="tab-btn" onclick="switchTab('at',3,this)"><i class="fas fa-headset"></i> Хелпър / Админ</button>
+        </div>
+
+        <div class="tab-panel active" id="at-0">
+          <div class="apply-grid">
+            <div class="apply-info">
+              <div class="apply-badge"><i class="fas fa-shield-halved"></i> Отворена Позиция</div>
+              <h3 class="apply-title">LSPD Офицер</h3>
+              <p class="apply-desc">Лос Сантос Полицейски Департамент търси отдадени служители, готови да защитават закона и реда.</p>
+              <p class="apply-req">Изисквания</p>
+              <ul class="req-list">
+                <li><i class="fas fa-check"></i> Минимум 18 години</li>
+                <li><i class="fas fa-check"></i> 40+ часа геймтайм</li>
+                <li><i class="fas fa-check"></i> Чисто криминално досие (IC)</li>
+                <li><i class="fas fa-check"></i> Активност 3+ дни/седмица</li>
+                <li><i class="fas fa-check"></i> Микрофон и Discord</li>
+              </ul>
+            </div>
+            <div class="apply-form">
+              <div class="form-title">Формуляр – LSPD</div>
+              <form id="form-lspd" onsubmit="submitApp(event,'LSPD')">
+                <div class="form-row">
+                  <div class="form-group"><label>Имe (IC)</label><input name="ic_name" type="text" placeholder="Иван Петров" required/></div>
+                  <div class="form-group"><label>Реална Възраст</label><input name="age" type="number" placeholder="18" min="16" required/></div>
+                </div>
+                <div class="form-group"><label>Discord ID</label><input name="discord" type="text" placeholder="@username" required/></div>
+                <div class="form-group"><label>Часове Геймтайм</label><input name="hours" type="number" placeholder="40" required/></div>
+                <div class="form-group"><label>Предишен RP Опит</label><textarea name="experience" placeholder="Разкажи ни за предишния си опит..."></textarea></div>
+                <div class="form-group"><label>Мотивация за LSPD</label><textarea name="motivation" placeholder="Защо искаш да се присъединиш?" required></textarea></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i>&nbsp; Изпрати Кандидатурата</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="at-1">
+          <div class="apply-grid">
+            <div class="apply-info">
+              <div class="apply-badge"><i class="fas fa-briefcase-medical"></i> Отворена Позиция</div>
+              <h3 class="apply-title">EMS Медик</h3>
+              <p class="apply-desc">Спешна Медицинска Служба търси посветени медици. Спасявайте животи без да гледате кой е приятел или враг.</p>
+              <p class="apply-req">Изисквания</p>
+              <ul class="req-list">
+                <li><i class="fas fa-check"></i> Минимум 18 години</li>
+                <li><i class="fas fa-check"></i> 25+ часа геймтайм</li>
+                <li><i class="fas fa-check"></i> Неутрално отношение към фракции</li>
+                <li><i class="fas fa-check"></i> Стабилна активност</li>
+              </ul>
+            </div>
+            <div class="apply-form">
+              <div class="form-title">Формуляр – EMS</div>
+              <form id="form-ems" onsubmit="submitApp(event,'EMS')">
+                <div class="form-row">
+                  <div class="form-group"><label>Имe (IC)</label><input name="ic_name" type="text" placeholder="Мария Иванова" required/></div>
+                  <div class="form-group"><label>Реална Възраст</label><input name="age" type="number" placeholder="18" min="16" required/></div>
+                </div>
+                <div class="form-group"><label>Discord ID</label><input name="discord" type="text" placeholder="@username" required/></div>
+                <div class="form-group"><label>Часове Геймтайм</label><input name="hours" type="number" placeholder="25" required/></div>
+                <div class="form-group"><label>Медицински Познания (IC)</label><textarea name="experience" placeholder="Опиши познанията на твоя герой..."></textarea></div>
+                <div class="form-group"><label>Защо EMS?</label><textarea name="motivation" placeholder="Обясни защо искаш да спасяваш животи..." required></textarea></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i>&nbsp; Изпрати Кандидатурата</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="at-2">
+          <div class="apply-grid">
+            <div class="apply-info">
+              <div class="apply-badge" style="background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.3);color:var(--violet-light)"><i class="fas fa-skull-crossbones"></i> Рискована Позиция</div>
+              <h3 class="apply-title">Гангстер / Мафия</h3>
+              <p class="apply-desc">Животът на улицата е суров. Избери своята банда или основай собствена фамилия.</p>
+              <p class="apply-req">Изисквания</p>
+              <ul class="req-list">
+                <li><i class="fas fa-check"></i> Минимум 16 години</li>
+                <li><i class="fas fa-check"></i> 20+ часа геймтайм</li>
+                <li><i class="fas fa-check"></i> Разбиране на Crime RP</li>
+                <li><i class="fas fa-check"></i> Готовност за висок риск IC</li>
+              </ul>
+            </div>
+            <div class="apply-form">
+              <div class="form-title">Формуляр – Гангстер / Мафия</div>
+              <form id="form-gang" onsubmit="submitApp(event,'GANG')">
+                <div class="form-row">
+                  <div class="form-group"><label>Имe (IC)</label><input name="ic_name" type="text" placeholder="Tony Romano" required/></div>
+                  <div class="form-group"><label>Реална Възраст</label><input name="age" type="number" placeholder="18" min="16" required/></div>
+                </div>
+                <div class="form-group"><label>Discord ID</label><input name="discord" type="text" placeholder="@username" required/></div>
+                <div class="form-group"><label>Предпочитана Фракция</label>
+                  <select name="faction"><option value="">-- Избери --</option><option>The Mafia (Italian Family)</option><option>Street Gang (Bloods)</option><option>Street Gang (Crips)</option><option>Los Santos Cartel</option><option>Искам да основа нова</option></select>
+                </div>
+                <div class="form-group"><label>Часове Геймтайм</label><input name="hours" type="number" placeholder="20" required/></div>
+                <div class="form-group"><label>Backstory на Героя</label><textarea name="motivation" placeholder="Разкажи историята на своя герой и пътя му към престъпния свят..." required></textarea></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i>&nbsp; Изпрати Кандидатурата</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="at-3">
+          <div class="apply-grid">
+            <div class="apply-info">
+              <div class="apply-badge" style="background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.2);color:var(--neon)"><i class="fas fa-headset"></i> Строга Селекция</div>
+              <h3 class="apply-title">Хелпър / Администратор</h3>
+              <p class="apply-desc">Търсим отговорни, зрели и опитни хора, готови да помагат на общността всеки ден.</p>
+              <p class="apply-req">Изисквания</p>
+              <ul class="req-list">
+                <li><i class="fas fa-check"></i> Минимум 18 години</li>
+                <li><i class="fas fa-check"></i> 100+ часа геймтайм</li>
+                <li><i class="fas fa-check"></i> Нулеви нарушения (60 дни)</li>
+                <li><i class="fas fa-check"></i> Препоръка от администратор</li>
+              </ul>
+            </div>
+            <div class="apply-form">
+              <div class="form-title">Формуляр – Хелпър / Админ</div>
+              <form id="form-staff" onsubmit="submitApp(event,'STAFF')">
+                <div class="form-row">
+                  <div class="form-group"><label>Реално Имe</label><input name="ic_name" type="text" placeholder="Иван П." required/></div>
+                  <div class="form-group"><label>Реална Възраст</label><input name="age" type="number" placeholder="20" min="18" required/></div>
+                </div>
+                <div class="form-group"><label>Discord ID</label><input name="discord" type="text" placeholder="@username" required/></div>
+                <div class="form-group"><label>Часове Геймтайм</label><input name="hours" type="number" placeholder="150" required/></div>
+                <div class="form-group"><label>Предишен Admin Опит</label><textarea name="experience" placeholder="Опиши опита си като администратор..." required></textarea></div>
+                <div class="form-group"><label>Мотивация</label><textarea name="motivation" placeholder="Защо искаш да помагаш на Enigma?" required></textarea></div>
+                <div class="form-group"><label>Препоръка от Администратор</label><input name="ref" type="text" placeholder="@admin.name"/></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i>&nbsp; Изпрати Кандидатурата</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE: ЕКИП -->
+<div class="page-overlay" id="page-team">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-team')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>Екип</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:var(--bg-surface)">
+      <div class="container">
+        <p class="section-tag">Нашите Хора</p>
+        <h2 class="section-title">Екипът на Enigma</h2>
+        <div class="divider"></div>
+        <!-- === Смени членовете на екипа тук === -->
+        <div class="team-grid">
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">👑</div><div class="team-badge badge-owner"><i class="fas fa-crown" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Viktor Ramirez</div><div class="team-role role-owner">Founder & Owner</div><div class="team-bio">Основателят на Enigma. Визионерът зад цялата концепция от 2024.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div><div class="team-social"><i class="fab fa-instagram"></i></div></div></div></div>
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">⚜️</div><div class="team-badge badge-owner"><i class="fas fa-crown" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Elena Kovacs</div><div class="team-role role-owner">Co-Owner</div><div class="team-bio">Отговорна за общността и събитията. Сърцето на Enigma.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div><div class="team-social"><i class="fab fa-twitch"></i></div></div></div></div>
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">🛡️</div><div class="team-badge badge-admin"><i class="fas fa-star" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Marcus Stone</div><div class="team-role role-admin">Head Administrator</div><div class="team-bio">Ветеран администратор с 3 години опит в RP сървъри.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div></div></div></div>
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">⚡</div><div class="team-badge badge-admin"><i class="fas fa-star" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Sofia Angelova</div><div class="team-role role-admin">Senior Admin</div><div class="team-bio">Специалист по фракционни правила и разследвания.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div></div></div></div>
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">🔵</div><div class="team-badge badge-mod"><i class="fas fa-shield" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Alex Dimitrov</div><div class="team-role role-mod">Moderator</div><div class="team-bio">Пази реда и спокойствието в общността.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div></div></div></div>
+          <div class="team-card"><div class="team-avatar-wrap"><div class="team-avatar">💚</div><div class="team-badge badge-helper"><i class="fas fa-heart" style="font-size:0.5rem"></i></div></div><div class="team-body"><div class="team-name">Nina Petrova</div><div class="team-role role-helper">Lead Helper</div><div class="team-bio">Посрещнала над 500 нови члена на Enigma.</div><div class="team-socials"><div class="team-social"><i class="fab fa-discord"></i></div></div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE: МАГАЗИН -->
+<div class="page-overlay" id="page-shop">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-shop')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>Магазин</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:var(--bg-deep)">
+      <div class="container">
+        <p class="section-tag">Подкрепи Сървъра</p>
+        <h2 class="section-title">Магазин & Дарения</h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:40px">Подкрепи развитието на Enigma и получи ексклузивни привилегии. Всяко дарение директно финансира сървърите.</p>
+        <!-- === Смени VIP пакетите тук === -->
+        <div class="shop-grid">
+          <div class="vip-card vip-silver"><div class="vip-icon">🥈</div><div class="vip-name">Silver VIP</div><div class="vip-price">9.99<span style="font-size:1rem;color:var(--text-muted)">лв</span></div><div class="vip-price-sub">30 дни</div><ul class="vip-features"><li><i class="fas fa-check"></i> Цветно имe в чата</li><li><i class="fas fa-check"></i> +1 автомобилен слот</li><li><i class="fas fa-check"></i> VIP роля в Discord</li><li><i class="fas fa-check"></i> Приоритетен Queue</li></ul><button class="vip-btn">Избери Silver</button></div>
+          <div class="vip-card vip-gold popular"><div class="popular-badge">⭐ Популярен</div><div class="vip-icon">👑</div><div class="vip-name">Gold VIP</div><div class="vip-price">19.99<span style="font-size:1rem;color:var(--text-muted)">лв</span></div><div class="vip-price-sub">30 дни</div><ul class="vip-features"><li><i class="fas fa-check"></i> Всичко от Silver</li><li><i class="fas fa-check"></i> 2 ексклузивни VIP коли</li><li><i class="fas fa-check"></i> $50,000 IC бонус</li><li><i class="fas fa-check"></i> VIP апартамент</li></ul><button class="vip-btn">Избери Gold</button></div>
+          <div class="vip-card vip-diamond"><div class="vip-icon">💎</div><div class="vip-name">Diamond VIP</div><div class="vip-price">34.99<span style="font-size:1rem;color:var(--text-muted)">лв</span></div><div class="vip-price-sub">30 дни</div><ul class="vip-features"><li><i class="fas fa-check"></i> Всичко от Gold</li><li><i class="fas fa-check"></i> 5 суперколи</li><li><i class="fas fa-check"></i> Вила в Rockford Hills</li><li><i class="fas fa-check"></i> $150,000 IC бонус</li></ul><button class="vip-btn">Избери Diamond</button></div>
+          <div class="vip-card vip-legend"><div class="vip-icon">🔱</div><div class="vip-name">Legend VIP</div><div class="vip-price">59.99<span style="font-size:1rem;color:var(--text-muted)">лв</span></div><div class="vip-price-sub">30 дни</div><ul class="vip-features"><li><i class="fas fa-check"></i> Всичко от Diamond</li><li><i class="fas fa-check"></i> Уникален Character skin</li><li><i class="fas fa-check"></i> Персонален бизнес</li><li><i class="fas fa-check"></i> $500,000 IC бонус</li></ul><button class="vip-btn">Избери Legend</button></div>
+        </div>
+        <div style="text-align:center;margin-top:36px;color:var(--text-muted);font-size:0.79rem"><i class="fas fa-info-circle" style="color:var(--gold)"></i> &nbsp;Даренията подкрепят сървъра. VIP не дава предимство в RP.</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE: КАРТА -->
+<div class="page-overlay" id="page-map">
+  <div class="page-topbar">
+    <button class="back-btn" onclick="closePage('page-map')"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="page-topbar-title">Enigma Roleplay</div>
+    <div class="page-topbar-crumb">Начало <i class="fas fa-chevron-right"></i> <span>Live Карта</span></div>
+  </div>
+  <div class="page-content">
+    <section style="background:var(--bg-surface)">
+      <div class="container">
+        <p class="section-tag">Live Feed</p>
+        <h2 class="section-title">Карта на Сървъра</h2>
+        <div class="divider"></div>
+        <div class="map-container">
+          <div class="map-toolbar">
+            <div class="map-toolbar-title"><i class="fas fa-map-marked-alt"></i> Enigma Live Map — Los Santos</div>
+            <div class="map-status"><span class="online-dot"></span><span id="liveCount">47</span> играчи онлайн</div>
+          </div>
+          <!-- === Замени съдържанието с iframe за реална карта: <iframe src="http://IP:30120/map" style="width:100%;height:100%;border:none"></iframe> === -->
+          <div class="map-placeholder">
+            <div class="radar-dot" style="top:30%;left:45%;background:var(--neon);color:var(--neon)"></div>
+            <div class="radar-dot" style="top:60%;left:25%;background:var(--gold);color:var(--gold);animation-delay:1s"></div>
+            <div class="radar-dot" style="top:40%;left:70%;background:var(--violet);color:var(--violet);animation-delay:2s"></div>
+            <div class="radar-dot" style="top:70%;left:55%;background:#ef4444;color:#ef4444;animation-delay:0.5s"></div>
+            <div class="map-overlay-content">
+              <i class="fas fa-satellite-dish"></i>
+              <h3>Live Map Placeholder</h3>
+              <p>Вградете Live Map от FiveM сървъра тук с iframe.</p>
+            </div>
+          </div>
+          <div class="map-embed-note"><i class="fas fa-code" style="color:var(--gold)"></i> Замени <code>.map-placeholder</code> с <code>&lt;iframe src="http://IP:30120/map"&gt;</code></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- REVIEW PANEL -->
+<div class="review-overlay" id="reviewPanel">
+  <div class="review-header">
+    <i class="fas fa-clipboard-list" style="color:var(--gold);font-size:1.2rem"></i>
+    <div class="review-title">Преглед на Кандидатури</div>
+    <span class="review-count" id="reviewCount">0</span>
+    <button class="review-close" onclick="closeReview()"><i class="fas fa-times"></i> Затвори</button>
+  </div>
+  <div class="review-body">
+    <div class="review-empty" id="reviewEmpty">
+      <i class="fas fa-inbox"></i>
+      <h3>Няма кандидатури</h3>
+      <p style="font-size:0.85rem">Изпратените кандидатури ще се появят тук.</p>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<button class="review-fab" id="reviewFab" onclick="openReview()">
+  <i class="fas fa-clipboard-list"></i>
+  Кандидатури
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">Enigma</div>
+        <!-- === Смени описанието тук === -->
+        <p class="footer-brand-tagline">Enigma Roleplay е премиум FiveM roleplay сървър, посветен на автентичното RP изживяване и активната общност.</p>
+        <div class="footer-social-row">
+          <div class="footer-social"><i class="fab fa-discord"></i></div>
+          <div class="footer-social"><i class="fab fa-instagram"></i></div>
+          <div class="footer-social"><i class="fab fa-tiktok"></i></div>
+          <div class="footer-social"><i class="fab fa-youtube"></i></div>
+          <div class="footer-social"><i class="fab fa-twitch"></i></div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Навигация</div>
+        <ul class="footer-links">
+          <li><a onclick="openPage('page-about')">За Нас</a></li>
+          <li><a onclick="openPage('page-rules')">Правила</a></li>
+          <li><a onclick="openPage('page-apply')">Кандидатури</a></li>
+          <li><a onclick="openPage('page-team')">Екип</a></li>
+          <li><a onclick="openPage('page-shop')">Магазин</a></li>
+          <li><a onclick="openPage('page-map')">Карта</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Общност</div>
+        <ul class="footer-links">
+          <li><a>Discord Server</a></li>
+          <li><a>Форум</a></li>
+          <li><a>Тикет Система</a></li>
+          <li><a>Обяви & Събития</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Правна Info</div>
+        <ul class="footer-links">
+          <li><a>Условия за Ползване</a></li>
+          <li><a>Поверителност</a></li>
+          <li><a>Политика за Бани</a></li>
+          <li><a>Контакти</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <!-- === Смени авторските права тук === -->
+      <p class="footer-copy">© 2024–2025 Enigma Roleplay. Всички права запазени. Не е свързан с Rockstar Games.</p>
+      <div class="footer-bottom-links"><a>Условия</a><a>Поверителност</a><a>Бисквитки</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <div class="toast-text"><strong id="toastTitle">Готово!</strong><span id="toastSub"></span></div>
+</div>
+
+<script>
+// NAVBAR
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40));
+
+// HAMBURGER
+function toggleMobile(){document.getElementById('hamburger').classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMobile(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open')}
+
+// RUNES
+const RUNES=['⚜','✦','✧','◈','◆','⬡','⬢','⟁','⌘','⋄','∗','✸','⟡'];
+const rc=document.getElementById('heroRunes');
+for(let i=0;i<18;i++){const r=document.createElement('span');r.className='rune';r.textContent=RUNES[Math.floor(Math.random()*RUNES.length)];r.style.left=Math.random()*100+'vw';r.style.animationDuration=(12+Math.random()*20)+'s';r.style.animationDelay=(Math.random()*20)+'s';r.style.fontSize=(0.8+Math.random()*1.2)+'rem';rc.appendChild(r)}
+
+// SPA
+function openPage(id){const el=document.getElementById(id);if(!el)return;el.classList.add('open');document.body.style.overflow='hidden';el.scrollTop=0}
+function closePage(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.page-overlay.open,.review-overlay.open').forEach(o=>o.classList.remove('open'));document.body.style.overflow=''}});
+
+// ACCORDION
+function toggleAcc(el){const open=el.classList.contains('open');el.parentElement.querySelectorAll('.accordion').forEach(a=>a.classList.remove('open'));if(!open)el.classList.add('open')}
+
+// RULE GROUP
+function switchRG(i,btn,pfx){const c=btn.closest('.rules-grid');c.querySelectorAll('.rules-nav-item').forEach(n=>n.classList.remove('active'));c.querySelectorAll('.accordion-group').forEach(g=>g.classList.remove('active'));btn.classList.add('active');document.getElementById(pfx+'-'+i).classList.add('active')}
+
+// TABS
+function switchTab(pfx,i,btn){const nav=btn.closest('.tabs-nav');const section=btn.closest('section');nav.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));section.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(pfx+'-'+i).classList.add('active')}
+
+// TOAST
+function showToast(title,sub){document.getElementById('toastTitle').textContent=title||'Готово!';document.getElementById('toastSub').textContent=sub||'';const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500)}
+
+// APPLICATIONS
+let apps=[];
+try{apps=JSON.parse(localStorage.getItem('enigma_apps')||'[]')}catch(e){apps=[]}
+
+const TYPE_LABEL={LSPD:'LSPD',EMS:'EMS',GANG:'Гангстер/Мафия',STAFF:'Хелпър/Админ'};
+const TYPE_BADGE={LSPD:'badge-lspd',EMS:'badge-ems',GANG:'badge-gang',STAFF:'badge-staff'};
+
+function saveApps(){try{localStorage.setItem('enigma_apps',JSON.stringify(apps))}catch(e){}updateFab()}
+
+function updateFab(){
+  const fab=document.getElementById('reviewFab');
+  const cnt=apps.length;
+  document.getElementById('fabCount').textContent=cnt;
+  document.getElementById('reviewCount').textContent=cnt;
+  fab.style.display=cnt>0?'flex':'none';
+}
+
+function submitApp(e,type){
+  e.preventDefault();
+  const form=e.target;
+  const d=Object.fromEntries(new FormData(form));
+  apps.unshift({id:Date.now(),type,status:'pending',timestamp:new Date().toLocaleString('bg-BG'),ic_name:d.ic_name||'—',age:d.age||'—',discord:d.discord||'—',hours:d.hours||'—',experience:d.experience||'',motivation:d.motivation||'',faction:d.faction||'',ref:d.ref||''});
+  saveApps();
+  form.reset();
+  showToast('Кандидатурата е изпратена!','Провери статуса от бутона долу вляво.');
+}
+
+function deleteApp(id){apps=apps.filter(a=>a.id!==id);saveApps();renderReview()}
+function setStatus(id,status){const a=apps.find(x=>x.id===id);if(a){a.status=status;saveApps();renderReview()}}
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function renderReview(){
+  const list=document.getElementById('reviewList');
+  const empty=document.getElementById('reviewEmpty');
+  document.getElementById('reviewCount').textContent=apps.length;
+  if(apps.length===0){empty.style.display='block';list.innerHTML='';return}
+  empty.style.display='none';
+  list.innerHTML=apps.map(a=>`
+    <div class="app-card">
+      <div class="app-card-header">
+        <span class="app-type-badge ${TYPE_BADGE[a.type]||''}">${TYPE_LABEL[a.type]||a.type}</span>
+        <div><div class="app-name">${esc(a.ic_name)}</div><div class="app-discord"><i class="fab fa-discord" style="color:var(--violet-light)"></i> ${esc(a.discord)}</div></div>
+        <div class="app-time">${a.timestamp}</div>
+      </div>
+      <div class="app-fields">
+        <div class="app-field"><div class="app-field-label">Възраст</div><div class="app-field-value">${esc(a.age)} год.</div></div>
+        <div class="app-field"><div class="app-field-label">Геймтайм</div><div class="app-field-value">${esc(a.hours)} ч.</div></div>
+        ${a.faction?`<div class="app-field"><div class="app-field-label">Фракция</div><div class="app-field-value">${esc(a.faction)}</div></div>`:''}
+        ${a.ref?`<div class="app-field"><div class="app-field-label">Препоръка</div><div class="app-field-value">${esc(a.ref)}</div></div>`:''}
+      </div>
+      ${a.experience?`<div class="app-text-area"><div class="app-text-label">Опит</div><div class="app-text-value">${esc(a.experience)}</div></div>`:''}
+      ${a.motivation?`<div class="app-text-area"><div class="app-text-label">Мотивация / Backstory</div><div class="app-text-value">${esc(a.motivation)}</div></div>`:''}
+      <div class="app-actions">
+        <span class="app-status ${a.status==='approved'?'status-approved':a.status==='denied'?'status-denied':'status-pending'}">${a.status==='approved'?'✓ Одобрена':a.status==='denied'?'✗ Отказана':'⏳ Изчакване'}</span>
+        ${a.status!=='approved'?`<button class="app-btn app-btn-approve" onclick="setStatus(${a.id},'approved')"><i class="fas fa-check"></i> Одобри</button>`:''}
+        ${a.status!=='denied'?`<button class="app-btn app-btn-deny" onclick="setStatus(${a.id},'denied')"><i class="fas fa-times"></i> Откажи</button>`:''}
+        <button class="app-btn app-btn-delete" onclick="deleteApp(${a.id})"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function openReview(){renderReview();document.getElementById('reviewPanel').classList.add('open');document.body.style.overflow='hidden'}
+function closeReview(){document.getElementById('reviewPanel').classList.remove('open');document.body.style.overflow=''}
+
+// Init
+updateFab();
+
+// Live map counter
+let lc=47;
+setInterval(()=>{lc+=Math.random()>0.5?1:-1;lc=Math.max(20,Math.min(200,lc));const el=document.getElementById('liveCount');if(el)el.textContent=lc},5000);
+</script>
+</body>
+</html>
